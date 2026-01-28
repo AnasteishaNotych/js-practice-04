@@ -121,7 +121,16 @@ for (let i = 0; i < 100; i++) {
 }
 
 ///task3
-// Form Events, Input, Focus, Blur and Submit.
+
+const form = document.querySelector(".js-contact-form");
+const input = form.querySelector(".js-username-input");
+const namedFiled = document.querySelector(".js-username-output");
+
+form.addEventListener("input", handleInput);
+input.addEventListener("focus", handleFocusInput);
+input.addEventListener("blur", handleBlurInput);
+form.addEventListener("submit", handleUserName);
+form.addEventListener("input", handleChangeName);
 
 // Використовуй шаблон форми з файлу html.
 
@@ -129,13 +138,42 @@ for (let i = 0; i < 100; i++) {
 // 6 символів то додати клас `success`. Якщо ж символів менше аніж 6,
 // то клас `error`
 
+function handleInput(event) {
+  const userInput = event.target.value.trim();
+  if (userInput.length > 6) {
+    input.classList.remove("error");
+    input.classList.add("success");
+  } else {
+    input.classList.remove("success");
+    input.classList.add("error");
+  }
+}
+
 // 2 - При події `focus` зроби перевірку на пустоту поля інпута,
 // якщо ж поле пусте, то зроби `outline` => `'3px solid red'`,
 // якщо при фокусі поле непусте, то `outline` => `'3px solid green'`
 
+function handleFocusInput(event) {
+  const userInput = event.target.value.trim();
+  if (userInput.length === 0) {
+    input.style.outline = "3px solid red";
+  } else {
+    input.style.outline = "3px solid green";
+  }
+}
+
 // 3 - При події `blur` зроби перевірку на пустоту поля інпута,
 // якщо ж поле пусте, то зроби `outline` => `'3px solid red'`,
 // якщо при фокусі поле непусте, то `outline` => `'3px solid lime'`
+
+function handleBlurInput(event) {
+  const userInput = event.currentTarget.value.trim();
+  if (userInput.length === 0) {
+    input.style.outline = "3px solid red";
+  } else {
+    input.style.outline = "3px solid lime";
+  }
+}
 
 // 4 - При події `submit`. Відміни поведінку браузера по змовчуванню.
 // Дістань данні з інпуту і чек боксу, зроби перевірку,
@@ -149,7 +187,63 @@ for (let i = 0; i < 100; i++) {
 // При відправці форми, очисти інпут, верни чек бокс у положення
 // false, верни дефолтне значення "Anonymous" у span.
 
+function handleUserName(event) {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const userInput = form.elements.username.value.trim();
+  const acceptedCheck = form.elements.checkbox.checked;
+
+  if (userInput && acceptedCheck) {
+    const userData = {
+      name: userInput,
+      status: acceptedCheck,
+    };
+
+    console.log(userData);
+  } else {
+    alert(
+      "the field is empty or conditions is not accepted. please check again.",
+    );
+  }
+
+  form.elements.username.value = "";
+  form.elements.checkbox.checked = false;
+  namedFiled.textContent = "Anonymous";
+}
+
+function handleChangeName(event) {
+  const userInput = event.target.value.trim();
+  if (userInput === "") {
+    namedFiled.textContent = "Anonymous";
+    return;
+  }
+  namedFiled.textContent = userInput;
+}
 ////task 4
 // Використовуй шаблон розмітки з файлу html та напиши наступний функціонал:
 // При кліку на кнопку "Зменшити" квадрат стає меньшим на 20 пікселів,
 // При кліку на кнопку "Збільшити" - квадрат стає більшим на 20 пікселів.
+
+const decreaseButton = document.querySelector(".js-decrease");
+const increaseButon = document.querySelector(".js-increase");
+const square = document.querySelector(".box");
+const STEP = 20;
+
+decreaseButton.addEventListener("click", handleDecrease);
+increaseButon.addEventListener("click", handleIncrease);
+
+function handleIncrease(event) {
+  const squareSize = parseInt(getComputedStyle(square).width, 10);
+  const newSize = squareSize + STEP;
+
+  square.style.width = `${newSize}px`;
+  square.style.height = `${newSize}px`;
+}
+
+function handleDecrease(event) {
+  const squareSize = parseInt(getComputedStyle(square).width, 10);
+  const newSize = squareSize - STEP;
+
+  square.style.width = `${newSize}px`;
+  square.style.height = `${newSize}px`;
+}
